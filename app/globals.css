@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #080808;
+  --bg-secondary: #121212;
+  --bg-card: #171717;
+  --accent-primary: #ff2020;
+  --accent-hover: #e60019;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --border-subtle: #292929;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-surface: var(--bg-secondary);
+  --color-card: var(--bg-card);
+  --color-accent: var(--accent-primary);
+  --color-accent-hover: var(--accent-hover);
+  --color-foreground: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-border: var(--border-subtle);
+
+  --font-display: var(--font-bebas-neue), "Bebas Neue", sans-serif;
+  --font-heading: var(--font-oswald), "Oswald", sans-serif;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+  --font-alt: var(--font-montserrat), "Montserrat", sans-serif;
+}
+
+html {
+  background-color: #080808;
+  color: #ffffff;
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: #080808;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #ff2020;
+  color: #ffffff;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #292929;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff2020;
+}
+
+/* Focus visibility for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #ff2020;
+  outline-offset: 3px;
+}
+
+/* Subtle architectural grid texture */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Neon hairline accent */
+.red-hairline {
+  background: linear-gradient(90deg, transparent, #ff2020, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
