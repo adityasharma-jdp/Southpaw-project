@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "southpaw-project",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Self-reference service binding required by @opennextjs/cloudflare;
+      // must match the deployed Worker "name" above.
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "southpaw-project"
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  }
+}
